@@ -1,6 +1,21 @@
+use std::io::stdin;
+// std -> standard
+// io -> input - output
+// stdin -> traer información
+
 fn main() {
-    let nombre: &str = "Miguel"; // let hace que sea una variable inmutable
-    let edad: u8 = 28; // entero positivo de 8 bits
-    // edad = edad + 8; prohibido
-    println!("Hola, soy {nombre} y ¡tengo {edad} años!");
+    println!("Introduce tu nombre: ");
+    let mut nombre: String = String::new();
+    stdin().read_line(&mut nombre).unwrap();
+    nombre = nombre.trim().to_string();
+    // read_line -> leer datos desde la terminal
+    // unwrap -> sirve para manejar errores (aunque es mejor usar try/catch)
+
+
+    println!("Introduce tu edad: ");
+    let mut edad: String = String::new();
+    stdin().read_line(&mut edad).unwrap();
+    let edad_int: u8 = edad.trim().parse().unwrap();
+    
+    println!("Hola, bienvenido/a {nombre}, tienes {edad_int} años");
 }
