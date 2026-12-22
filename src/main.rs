@@ -1,24 +1,15 @@
-use std::io::stdin;
+use regex::Regex;
 
 fn main() {
-    let numero_1: i32 = 1;
-    let numero_2: i32 = 2;
+    let re = Regex::new(r"(\d{4})-(\d{2})-(\d{2})").unwrap();
+    let hay = "On 2010-03-14, foo happened. On 2014-10-14, bar happened.";
 
-    let suma: i32 = numero_1 + numero_2;
-
-    loop {
-        println!("Suma de {numero_1} y {numero_2}: ");
-
-        let mut suma_usuario = String::new();
-        stdin().read_line(&mut suma_usuario).unwrap();
-
-        let suma_usuario_int: i32 = suma_usuario.trim().parse().unwrap();
-
-        if suma_usuario_int == suma {
-            println!("El resultado {suma} es correcto, bien hecho!");
-            break;
-        } else {
-            println!("El resultado {suma_usuario_int} no es correcto. Intenta de nuevo: ");
-        }
+    let mut dates = vec![];
+    for (_, [year, month, day]) in re.captures_iter(hay).map(|c| c.extract()) {
+        dates.push((year, month, day));
     }
+    assert_eq!(dates, vec![
+      ("2010", "03", "14"),
+      ("2014", "10", "14"),
+    ]);
 }
