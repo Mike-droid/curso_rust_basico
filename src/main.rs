@@ -1,15 +1,24 @@
 use std::io::stdin;
 
 fn main() {
-    println!("Introduce tu edad: ");
-    let mut edad: String = String::new();
-    stdin().read_line(&mut edad).unwrap();
-    let edad_int: u8 = edad.trim().parse().unwrap();
+    let numero_1: i32 = 1;
+    let numero_2: i32 = 2;
 
-    if edad_int >= 18 {
-        println!("Puedes ver la película Deadpool & Wolverine")
-    } else {
-        println!("Regresa a la choza de los pequeñines");
+    let suma: i32 = numero_1 + numero_2;
+
+    loop {
+        println!("Suma de {numero_1} y {numero_2}: ");
+
+        let mut suma_usuario = String::new();
+        stdin().read_line(&mut suma_usuario).unwrap();
+
+        let suma_usuario_int: i32 = suma_usuario.trim().parse().unwrap();
+
+        if suma_usuario_int == suma {
+            println!("El resultado {suma} es correcto, bien hecho!");
+            break;
+        } else {
+            println!("El resultado {suma_usuario_int} no es correcto. Intenta de nuevo: ");
+        }
     }
-
 }
