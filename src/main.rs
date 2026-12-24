@@ -1,15 +1,13 @@
-use std::io::stdin;
+use csv::{ReaderBuilder, StringRecord};
+use std::{fs, result};
 
-fn sum_one(number: i32) -> i32 {
-    let final_number: i32 = number + 1;
-    return final_number;
-}
+const FILENAME: &str = "history.csv";
 
 fn main() {
+    let content = fs::read_to_string(FILENAME).unwrap();
+    let mut rdr = ReaderBuilder::new().delimiter(b';').from_reader(content.as_bytes());
 
-    let mut number: String = String::new();
-    println!("Escribe el numero para sumarle 1: ");
-    stdin().read_line(&mut number).unwrap();
-    let int_number: i32 = number.trim().parse().unwrap();
-    println!("{}", sum_one(int_number));
+    for result in rdr.records() {
+        println!("Texto: {}", result.unwrap().get(2).unwrap().trim());
+    }
 }
